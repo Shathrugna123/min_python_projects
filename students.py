@@ -1,9 +1,7 @@
 
 print("STUDENT MANAGEMENT SYSTEM")
 
-name = None
-age = None
-course = None
+students = []
 
 while True:
 
@@ -20,72 +18,91 @@ while True:
         print("Invalid option. Enter a number.")
         continue
 
+    # ADD STUDENT
     if option == 1:
         try:
-            name = input("Enter your name: ")
-            age = int(input("Enter your age: "))
-            course = input("Enter your course: ")
+            student_id = int(input("Enter student ID: "))
+
+            if any(s["id"] == student_id for s in students):
+                print("Student ID already exists!")
+                continue
+
+            name = input("Enter name: ")
+            age = int(input("Enter age: "))
+            course = input("Enter course: ")
+
+            s = {
+                "id": student_id,
+                "name": name,
+                "age": age,
+                "course": course
+            }
+
+            students.append(s)
             print("Student added successfully!")
+
         except ValueError:
-            print("Invalid age. Please enter a number.")
-            name = None
-            age = None
-            course = None
+            print("Invalid input!")
 
+    # VIEW STUDENTS
     elif option == 2:
-        if name is None:
-            print("No student found.")
+        if not students:
+            print("No students found.")
         else:
-            print("Name:", name)
-            print("Age:", age)
-            print("Course:", course)
+            for s in students:
+                print("\nID:", s["id"])
+                print("Name:", s["name"])
+                print("Age:", s["age"])
+                print("Course:", s["course"])
 
+    # SEARCH STUDENT
     elif option == 3:
-        if name is None:
-            print("No student found.")
+        student_id = int(input("Enter student ID: "))
+
+        for s in students:
+            if s["id"] == student_id:
+                print("Name:", s["name"])
+                print("Age:", s["age"])
+                print("Course:", s["course"])
+                break
         else:
-            search_name = input("Enter name to search: ")
+            print("Student not found.")
 
-            if search_name.lower() == name.lower():
-                print("Name:", name)
-                print("Age:", age)
-                print("Course:", course)
-            else:
-                print("Student not found.")
-
+    # UPDATE STUDENT
     elif option == 4:
-        if name is None:
-            print("No student available to update.")
-        else:
-            update_name = input("Enter name to update: ")
+        student_id = int(input("Enter student ID to update: "))
 
-            if update_name.lower() == name.lower():
-                name = input("Enter new name: ")
-
+        for s in students:
+            if s["id"] == student_id:
                 try:
-                    age = int(input("Enter new age: "))
-                    course = input("Enter new course: ")
+                    new_name = input("Enter new name: ")
+                    new_age = int(input("Enter new age: "))
+                    new_course = input("Enter new course: ")
+
+                    s["name"] = new_name
+                    s["age"] = new_age
+                    s["course"] = new_course
+
                     print("Student updated successfully!")
                 except ValueError:
                     print("Invalid age.")
-
-            else:
-                print("Student not found.")
-
-    elif option == 5:
-        if name is None:
-            print("No student available to delete.")
+                break
         else:
-            delete_name = input("Enter name to delete: ")
+            print("Student not found.")
 
-            if delete_name.lower() == name.lower():
-                name = None
-                age = None
-                course = None
+    # DELETE STUDENT
+    elif option == 5:
+        student_id = int(input("Enter student ID to delete: "))
+
+        for s in students:
+            if s["id"] == student_id:
+                students.remove(s)
                 print("Student deleted successfully!")
-            else:
-                print("Student not found.")
+                break
+        else:
+            print("Student not found.")
 
+    # EXIT
     elif option == 0:
         print("Exiting Student Management System.")
         break
