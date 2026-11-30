@@ -6,6 +6,9 @@ second_number = float(input("enter the number"))
 
 choose = input("choose the operation (+, -, *, /): ")
 
+print(f"ur first number is{first_number}")
+print(f"ur first number is{second_number}")
+
 if choose == '+':
     print(first_number + second_number)
 
