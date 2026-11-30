@@ -26,5 +26,5 @@ while True:
     continue_choice = input("Do you want to continue? (yes/no): ")
     if continue_choice.lower() == "no":
         print("Calculator closed!")
-    break
+        break
     
